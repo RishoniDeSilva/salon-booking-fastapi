@@ -1,0 +1,21 @@
+[project]
+name = "salon-api"
+version = "0.1.0"
+description = "A small salon booking API, built to learn FastAPI and Postgres"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.168.5",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

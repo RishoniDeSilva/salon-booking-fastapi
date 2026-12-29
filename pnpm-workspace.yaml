@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+
+# Packages whose install scripts pnpm skips (Next.js works without them).
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

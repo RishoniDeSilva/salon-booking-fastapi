@@ -1,0 +1,15 @@
+{
+  "name": "salon-learning",
+  "private": true,
+  "packageManager": "pnpm@10.18.3",
+  "scripts": {
+    "db:up": "docker compose up -d --wait db",
+    "db:down": "docker compose down",
+    "migrate": "pnpm --filter api migrate",
+    "dev": "pnpm -r --parallel dev",
+    "test": "pnpm --filter api test",
+    "types": "pnpm --filter api openapi && pnpm --filter web types",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint"
+  }
+}

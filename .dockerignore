@@ -1,0 +1,6 @@
+**/node_modules
+**/.venv
+**/.env
+**/.pytest_cache
+**/.next
+.git

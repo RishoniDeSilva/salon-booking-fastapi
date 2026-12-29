@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:18
+    container_name: salon-api-db
+    environment:
+      POSTGRES_USER: salon
+      POSTGRES_PASSWORD: salon
+      POSTGRES_DB: salon
+    ports:
+      # host 5433 -> container 5432, so it cannot clash with another Postgres on 5432
+      - "5433:5432"
+    volumes:
+      # Postgres 18 keeps its data under /var/lib/postgresql (not .../data as in older versions)
+      - salon-db-data:/var/lib/postgresql
+      # Runs once, when the volume is empty: makes the salon_test database for pytest
+      - ./docker/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U salon -d salon"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./apps/api
+    container_name: salon-api
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://salon:salon@db:5432/salon
+    depends_on:
+      migrate:
+        condition: service_completed_successfully  
+  migrate:
+    build: ./apps/api
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://salon:salon@db:5432/salon
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: salon-web
+    ports: 
+      - "3000:3000"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  salon-db-data:

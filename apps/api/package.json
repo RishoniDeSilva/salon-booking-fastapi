@@ -1,0 +1,11 @@
+{
+  "name": "api",
+  "private": true,
+  "description": "Only gives pnpm the commands for the Python API. Python packages are managed by uv (pyproject.toml).",
+  "scripts": {
+    "dev": "fastapi run app/main.py --port 8000",
+    "test": "uv run pytest",
+    "migrate": "uv run alembic upgrade head",
+    "openapi": "uv run python -m scripts.export_openapi"
+  }
+}
